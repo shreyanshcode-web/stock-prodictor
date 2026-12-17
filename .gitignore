@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Java / Gradle / Node / Build / Scratch
+.gradle/
+build/
+.kotlin/
+node_modules/
+dist/
+.next/
+.DS_Store
+Thumbs.db
+*.db
+*.sqlite3
+temp_*
+scratch/

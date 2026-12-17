@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Stock Predictor — Quantitative Forecast Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">📈</span>
+        <div>
+          <p class="eyebrow">StockApp Web Analytics</p>
+          <h1>Quantitative Market &amp; EMA Forecast</h1>
+        </div>
+      </div>
+
+      <div class="api-bar" role="region" aria-label="Backend connection">
+        <span id="health-status" class="status-pill status-pending" role="status" aria-live="polite">Checking API…</span>
+        <form id="api-config-form" class="api-config-form">
+          <label for="api-url-input" class="visually-hidden">Backend API URL</label>
+          <input
+            id="api-url-input"
+            name="api_url"
+            type="url"
+            inputmode="url"
+            spellcheck="false"
+            autocapitalize="none"
+            autocorrect="off"
+            placeholder="https://stock-predictor-api.onrender.com"
+          >
+          <button type="submit" class="btn btn-secondary">Connect</button>
+          <button type="button" id="reset-api-btn" class="btn btn-ghost">Reset</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container layout-grid" tabindex="-1">
+    <section class="card chart-card" aria-labelledby="forecast-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="forecast-heading">Price Trajectory &amp; Confidence Bands</h2>
+          <p class="subtitle">Historical closes, EMA-12 / EMA-26 trend signals, and 1σ/2σ volatility forecast cones.</p>
+        </div>
+        <div class="preset-group" role="group" aria-label="Quick ticker presets">
+          <button type="button" class="btn btn-chip" data-symbol="^DJI">^DJI</button>
+          <button type="button" class="btn btn-chip" data-symbol="AAPL">AAPL</button>
+          <button type="button" class="btn btn-chip" data-symbol="NVDA">NVDA</button>
+          <button type="button" class="btn btn-chip" data-symbol="MSFT">MSFT</button>
+          <button type="button" class="btn btn-chip" data-symbol="SPY">SPY</button>
+        </div>
+      </div>
+
+      <form id="forecast-form" novalidate aria-labelledby="forecast-heading">
+        <div class="fields-grid">
+          <div class="field">
+            <label for="symbol">Ticker Symbol <span aria-hidden="true">*</span></label>
+            <span id="sym-hint" class="hint">Default: ^DJI (StockApp primary)</span>
+            <input id="symbol" name="symbol" type="text" required maxlength="16" value="^DJI" autocapitalize="characters" spellcheck="false" aria-describedby="sym-hint">
+          </div>
+          <div class="field">
+            <label for="horizon_days">Forecast Horizon (days)</label>
+            <span id="hor-hint" class="hint">Range: 5 – 60 trading days</span>
+            <input id="horizon_days" name="horizon_days" type="number" min="5" max="60" required value="14" aria-describedby="hor-hint">
+          </div>
+          <div class="field">
+            <label for="lookback_days">Lookback Window (days)</label>
+            <span id="lb-hint" class="hint">Range: 20 – 120 trading days</span>
+            <input id="lookback_days" name="lookback_days" type="number" min="20" max="120" required value="60" aria-describedby="lb-hint">
+          </div>
+          <div class="field">
+            <label for="volatility_multiplier">Volatility Scale</label>
+            <span id="vol-hint" class="hint">0.25x calm – 3.0x stressed</span>
+            <input id="volatility_multiplier" name="volatility_multiplier" type="number" step="0.05" min="0.25" max="3" required value="1.0" aria-describedby="vol-hint">
+          </div>
+        </div>
+        <button id="run-forecast-btn" type="submit" class="btn btn-primary">Generate Forecast</button>
+      </form>
+
+      <div id="kpi-live" class="kpi-section" role="status" aria-live="polite">
+        <p class="muted">Loading quote and forecast series…</p>
+      </div>
+
+      <figure class="chart-figure">
+        <canvas id="price-canvas" width="760" height="360" aria-label="Historical price, EMA lines, and forecasted confidence bands"></canvas>
+        <figcaption>Solid cyan: historical close; amber: EMA-12; shaded cone: 1σ and 2σ projected volatility bands.</figcaption>
+      </figure>
+    </section>
+
+    <aside class="side-column" aria-labelledby="table-heading">
+      <section class="card">
+        <h2 id="table-heading">Projected Horizon Schedule</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>Daily point forecast and 1-sigma range</caption>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Projected</th>
+                <th scope="col">Low (1σ)</th>
+                <th scope="col">High (1σ)</th>
+              </tr>
+            </thead>
+            <tbody id="forecast-tbody">
+              <tr><td colspan="4" class="muted">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="site-footer container">
+    <p>Quantitative projection complement to StockApp (JavaFX). Educational analytics only; not investment advice.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

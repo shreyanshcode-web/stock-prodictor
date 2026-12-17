@@ -29,13 +29,13 @@ dependencies {
     implementation group: 'com.yahoofinance-api', name: 'YahooFinanceAPI', version: '3.17.0'
     
     // JavaFX for GUI and charting
-    implementation 'org.openjfx:javafx-controls:22.0.1'
-    implementation 'org.openjfx:javafx-graphics:22.0.1'
-    implementation 'org.openjfx:javafx-fxml:22.0.1'
+    implementation 'org.openjfx:javafx-controls:22.0.2'
+    implementation 'org.openjfx:javafx-graphics:22.0.2'
+    implementation 'org.openjfx:javafx-fxml:22.0.2'
 }
 
 javafx {
-    version = "22.0.1"
+    version = "22.0.2"
     modules = [ 'javafx.controls', 'javafx.graphics', 'javafx.fxml' ]
 }
 
